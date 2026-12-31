@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Daily journal</title>
-<meta name="claude:search" content="A daily habit journal and tracker. Tick off morning exercise, two naam jap sessions, Gita pathan, satsang, chess and mandir, and record hours of deep work. A month calendar shades each day by its score, a progress section lists what was done or missed on any day, with a percentage for each habit, and a fixed Monday to Saturday timetable has its own page. Deep teal with vermilion accents. Also: habit tracker, routine checklist, sadhana log.">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="claude:search" content="A daily habit journal and tracker. Tick off morning exercise, two naam jap sessions, Gita pathan, satsang, chess and mandir, and record hours of deep work. A month calendar shades each day by its score, a progress section lists what was done or missed on any day, with a percentage for each habit, and a fixed Monday to Saturday timetable has its own page. Deep teal with vermilion accents and serif headings. Also: habit tracker, routine checklist, sadhana log.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0a1f21);--ink:light-dark(#0c2a2d,#e9f4f3);--mut:light-dark(#4d686a,#9dbab9);
@@ -16,11 +16,11 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{height:100%}
-body{margin:0;min-height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.5 Hind,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Baloo 2",Hind,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+body{margin:0;font-variant-numeric:lining-nums;min-height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
 h1{font-size:28px}h3{font-size:20px}
 p{margin:0}
-header,section{padding-inline:max(16px,calc((100vw - 1320px)/2),2.5vw)}
+header,section{padding-inline:max(16px,calc((100vw - 1680px)/2),2.5vw)}
 header{background:var(--field);color:#fff;display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;justify-content:space-between;padding-block:8px}
 nav{display:flex;gap:4px}nav a{color:#fff;padding:9px 14px;border-radius:8px;text-decoration:none;font-weight:500}nav a:hover{background:#ffffff22}nav a[aria-current]{background:#fff;color:#0b4d52}
 main{flex:1;display:flex;flex-direction:column}section{flex:1;padding-block:14px 18px}
@@ -34,7 +34,7 @@ button:hover:not(:disabled){border-color:var(--teal)}button:disabled{cursor:defa
 .sq{width:44px;padding:0;font-size:22px;line-height:1}
 .sub{color:var(--mut);font-size:15px}
 .days{justify-content:flex-start;margin-top:10px;gap:8px}
-.score{font:700 36px/1 "Baloo 2",sans-serif;white-space:nowrap}
+.score{font:600 36px/1 "Source Serif 4",Georgia,serif;white-space:nowrap}
 .checks{display:grid;gap:6px;margin-top:12px}
 .chk{display:flex;align-items:center;gap:12px;min-height:46px;padding:4px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
 .chk:has(:checked){background:var(--soft);border-color:var(--teal)}.chk:has(:disabled){cursor:default;opacity:.6}
@@ -42,7 +42,7 @@ button:hover:not(:disabled){border-color:var(--teal)}button:disabled{cursor:defa
 .chk input{appearance:none;width:26px;height:26px;margin:0;flex:none;border:2px solid var(--mut);border-radius:7px;display:grid;place-items:center;cursor:inherit}
 .chk input:checked{background:var(--teal);border-color:var(--teal)}
 .chk input:checked::after{content:"";width:7px;height:13px;border:solid var(--card);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
-.dw{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin:8px 0 18px}
+.dw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:8px 0 18px}
 .dw button{padding:0;font-weight:600}.dw button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#05201f)}
 textarea{width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical;min-height:150px;margin-top:6px}
 .t{font-weight:600}
@@ -58,13 +58,13 @@ textarea{width:100%;font:inherit;color:inherit;background:transparent;border:1px
 .key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mut)}.key span{display:flex;align-items:center;gap:6px}.key i{width:14px;height:14px;border-radius:4px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:12px 0}
-.kp b{display:block;font:700 34px/1 "Baloo 2",sans-serif}.kp small{display:block;font-size:14px;color:var(--mut)}
+.kp b{display:block;font:600 34px/1 "Source Serif 4",Georgia,serif}.kp small{display:block;font-size:14px;color:var(--mut)}
 .panel{border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .trk small{color:var(--mut)}
 .ln{display:flex;align-items:center;gap:12px;min-height:38px;border-bottom:1px solid var(--line)}.ln b{margin-left:auto;font-weight:500}
 .ln i{width:20px;height:20px;flex:none;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:20px;line-height:1}
 .ln.ok i::before{content:"✓";color:var(--teal)}.ln.no i::before{content:"✕";color:var(--red);font-size:17px}.ln.no b{color:var(--red)}.ln.ok b{color:var(--mut)}
-.ln.pct b{font:700 22px/1 "Baloo 2",sans-serif}
+.ln.pct b{font:600 22px/1 "Source Serif 4",Georgia,serif}
 #habits{margin-top:8px}#habits .ln{min-height:44px}
 #pList{margin-top:8px}#pNote{margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere}
 #p-schedule{background:var(--soft)}
@@ -75,10 +75,29 @@ textarea{width:100%;font:inherit;color:inherit;background:transparent;border:1px
 .plan i{width:12px;height:26px;border-radius:4px}.plan time{font-variant-numeric:tabular-nums;color:var(--mut);font-size:15px}.plan b{font-weight:600}
 .key.big{font-size:16px;color:var(--ink);gap:6px 24px}
 #tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:8px;font-size:14px;max-width:240px;white-space:pre-line}
-.ms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px;padding:14px 0;border-block:1px solid var(--line)}.ms b{display:block;font:700 30px/1.1 "Baloo 2",sans-serif}.ms span{font-size:14px;color:var(--mut)}
+.ms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px;padding:14px 0;border-block:1px solid var(--line)}.ms b{display:block;font:600 30px/1.1 "Source Serif 4",Georgia,serif}.ms span{font-size:14px;color:var(--mut)}
 [hidden]{display:none!important}
 @media(max-width:1000px){.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:660px){.three{grid-template-columns:minmax(0,1fr)}.plan{columns:1}.kp{grid-template-columns:1fr 1fr}.plan div{grid-template-columns:12px 112px minmax(0,1fr)}nav a{padding:9px 11px}textarea{min-height:80px}}
+.ptop{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;margin-bottom:14px}
+.kp{flex:1 1 560px;margin:0;gap:10px}.kp>div{background:var(--soft);border-radius:12px;padding:12px 16px}
+.ptop .seg{align-content:center}
+.plan i{height:60%;min-height:24px}
+@media(min-width:661px) and (max-width:1000px){.three>:last-child{grid-column:1/-1}}
+@media(min-width:1001px){
+section{display:flex;flex-direction:column;font-size:clamp(16px,2.1vh,20px)}
+.three{flex:1;max-height:1020px}
+.card,.panel{display:flex;flex-direction:column}
+.checks{flex:1;grid-auto-rows:minmax(44px,1fr)}
+textarea{flex:1;font-size:inherit}
+.dw button{height:clamp(44px,7.5vh,64px)}
+.cal{flex:1;grid-template-rows:auto;grid-auto-rows:minmax(42px,1fr)}.cal button{height:auto}
+.cal small{font-size:.85em}
+#pList,#habits{flex:1;display:flex;flex-direction:column}#pList .ln,#habits .ln{flex:1 1 38px;max-height:76px}
+.rib{height:clamp(40px,8vh,72px)}
+.plan{flex:1;max-height:900px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(11,minmax(34px,1fr));grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.plan div{grid-template-columns:12px 9em minmax(0,1fr);padding:4px 0}.plan time{font-size:.95em}
+}
 </style>
 </head>
 <body>
@@ -108,8 +127,7 @@ textarea{width:100%;font:inherit;color:inherit;background:transparent;border:1px
 </section>
 
 <section id="p-progress" hidden>
-  <div class="seg"><button data-src="mine">My journal</button><button data-src="dummy">Dummy data</button></div>
-  <div class="kp" id="kp"></div>
+  <div class="ptop"><div class="kp" id="kp"></div><div class="seg"><button data-src="mine">My journal</button><button data-src="dummy">Dummy data</button></div></div>
   <div class="three">
     <div class="panel">
       <div class="row"><button class="sq" id="pPrev" aria-label="Previous month in progress">‹</button><h3 id="pName"></h3><button class="sq" id="pNext" aria-label="Next month in progress">›</button></div>
